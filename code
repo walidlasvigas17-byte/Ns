@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Nesrine</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&family=Inter:wght@300&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  height: 100vh;
+  background: radial-gradient(circle at top, #1c1c1c, #000);
+  font-family: 'Inter', sans-serif;
+  overflow: hidden;
+  color: white;
+}
+
+/* Optional background video */
+/*
+video.bg {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.35;
+  z-index: -2;
+}
+*/
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: url("https://grainy-gradients.vercel.app/noise.svg");
+  opacity: 0.18;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.hero {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.name {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3rem, 8vw, 7rem);
+  letter-spacing: 4px;
+  opacity: 0;
+  animation: fadeUp 2s ease forwards;
+}
+
+.subtitle {
+  margin-top: 15px;
+  font-size: 0.85rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  opacity: 0;
+  animation: fadeUp 2s ease forwards;
+  animation-delay: 1.2s;
+}
+
+.scroll {
+  position: absolute;
+  bottom: 30px;
+  font-size: 0.7rem;
+  letter-spacing: 2px;
+  opacity: 0.6;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- OPTIONAL VIDEO BACKGROUND -->
+<!--
+<video class="bg" autoplay muted loop>
+  <source src="your-video.mp4" type="video/mp4">
+</video>
+-->
+
+<div class="overlay"></div>
+
+<section class="hero">
+  <h1 class="name">Nesrine</h1>
+  <p class="subtitle">where softness meets strength</p>
+  <div class="scroll">SCROLL</div>
+</section>
+
+<script>
+// Breathing letter-spacing animation
+const name = document.querySelector(".name");
+
+setInterval(() => {
+  name.style.letterSpacing = "6px";
+  setTimeout(() => {
+    name.style.letterSpacing = "4px";
+  }, 2000);
+}, 4000);
+
+// Subtle parallax on mouse move
+document.addEventListener("mousemove", (e) => {
+  const x = (e.clientX / window.innerWidth - 0.5) * 10;
+  const y = (e.clientY / window.innerHeight - 0.5) * 10;
+  name.style.transform = `translate(${x}px, ${y}px)`;
+});
+</script>
+
+</body>
+</html>
